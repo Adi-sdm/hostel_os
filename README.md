@@ -1,73 +1,258 @@
-# React + TypeScript + Vite
+🏠 HostelOS — Hostel Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mobile-first Hostel Management System designed for colleges and hostels to manage students, complaints, and hostel administration efficiently.
 
-Currently, two official plugins are available:
+This project is built with a modern full-stack architecture and is designed so the same frontend can later be packaged into an Android APK.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+👨‍🎓 Student
 
-## Expanding the ESLint configuration
+- Raise hostel maintenance complaints
+- Track complaint status (Pending → Solved)
+- View hostel dues
+- Contact hostel administration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+🧑‍🔧 Caretaker
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- View all complaints
+- Mark complaints as solved
+- Monitor hostel maintenance issues
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+🧑‍💼 Warden
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Monitor complaint system
+- View hostel financial activity
+- Oversee caretaker operations
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+🧑‍🏫 Principal
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- View hostel analytics
+- Monitor hostel management
+- Access high-level reports
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+🧱 System Architecture
+
+Student / Admin App (React)
+        ↓
+   REST API
+        ↓
+ Node.js + Express Server
+        ↓
+     Database
+ (SQLite → PostgreSQL)
+
+Example complaint flow:
+
+Student raises complaint
+        ↓
+POST /complaints
+        ↓
+Backend saves complaint
+        ↓
+Caretaker dashboard fetches complaints
+        ↓
+Caretaker marks complaint solved
+
+---
+
+🛠 Tech Stack
+
+Frontend
+
+- React
+- Vite
+- Tailwind CSS
+- React Router
+
+Backend
+
+- Node.js
+- Express.js
+
+Database
+
+- SQLite (development)
+- PostgreSQL (production ready)
+
+Mobile App (Future)
+
+- Capacitor (to build Android APK)
+
+---
+
+📁 Project Structure
+
+hostel-mgt
+│
+├── frontend
+│   ├── src
+│   │   ├── components
+│   │   │   ├── ui
+│   │   │   └── complaints
+│   │   │
+│   │   ├── context
+│   │   │   └── ComplaintContext.tsx
+│   │   │
+│   │   ├── pages
+│   │   │   ├── Login.tsx
+│   │   │   ├── StudentDashboard.tsx
+│   │   │   └── CaretakerDashboard.tsx
+│   │   │
+│   │   ├── App.tsx
+│   │   └── main.tsx
+│   │
+│   └── package.json
+│
+└── backend
+    ├── server.js
+    ├── database.db
+    ├── routes
+    │   ├── complaints.js
+    │   └── students.js
+    │
+    └── package.json
+
+---
+
+🚀 Getting Started
+
+Clone Repository
+
+git clone https://github.com/yourusername/hostelos
+cd hostelos
+
+---
+
+⚙️ Setup Frontend
+
+cd frontend
+npm install
+npm run dev
+
+Frontend runs at:
+
+http://localhost:5173
+
+---
+
+⚙️ Setup Backend
+
+cd backend
+npm init -y
+npm install express cors sqlite3
+
+---
+
+🧩 Backend Server Example
+
+Create backend/server.js
+
+const express = require("express")
+const cors = require("cors")
+
+const app = express()
+
+app.use(cors())
+app.use(express.json())
+
+app.get("/", (req, res) => {
+  res.send("Hostel backend running")
+})
+
+app.listen(5000, () => {
+  console.log("Server running on port 5000")
+})
+
+Run backend:
+
+node server.js
+
+Backend runs at:
+
+http://localhost:5000
+
+---
+
+🔗 API Endpoints
+
+Complaints
+
+GET    /complaints
+POST   /complaints
+PATCH  /complaints/:id
+
+Students
+
+GET /students
+
+---
+
+🔄 Development Workflow
+
+Run frontend and backend simultaneously.
+
+Terminal 1:
+
+cd frontend
+npm run dev
+
+Terminal 2:
+
+cd backend
+node server.js
+
+---
+
+📦 Android APK Plan
+
+Frontend will later be wrapped using Capacitor.
+
+React App
+   ↓
+Capacitor
+   ↓
+Android APK
+
+The APK will communicate with the backend server through APIs.
+
+---
+
+📈 Future Improvements
+
+- Authentication system
+- Student payment gateway
+- Hostel fund management
+- Complaint notifications
+- Admin analytics dashboard
+- Cloud deployment
+- Multi-hostel support
+
+---
+
+🧠 Why This Architecture?
+
+This design separates concerns:
+
+Layer| Responsibility
+React| UI + User Interaction
+Node API| Business Logic
+Database| Persistent Data
+
+This makes the system scalable, maintainable, and mobile-ready.
+
+---
+
+📜 License
+
+MIT License — free to use and modify.
+
+---
+
+❤️ Acknowledgment
+
+Built as a full-stack learning project to explore modern web and mobile application architecture.
