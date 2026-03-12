@@ -18,6 +18,7 @@ export default function CaretakerDashboard(){
     })
 
     setComplaints(updated)
+
   }
 
   return(
@@ -33,7 +34,7 @@ export default function CaretakerDashboard(){
         <div className="space-y-4">
 
           {complaints.map((c:any)=>(
-            
+
             <div
               key={c.id}
               className="flex justify-between items-center bg-gray-50 p-4 rounded-xl"
@@ -41,6 +42,7 @@ export default function CaretakerDashboard(){
 
               <div>
                 <p className="font-medium">{c.issue}</p>
+
                 <p className="text-sm text-gray-500">
                   Room {c.room}
                 </p>
@@ -51,13 +53,26 @@ export default function CaretakerDashboard(){
                 <StatusBadge status={c.status}/>
 
                 {c.status !== "Solved" && (
-
                   <button
                     onClick={()=>markSolved(c.id)}
                     className="bg-green-600 text-white px-3 py-1 rounded-lg"
                   >
                     Solve
                   </button>
-
                 )}
+
               </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </Card>
+
+    </AppShell>
+
+  )
+
+}
