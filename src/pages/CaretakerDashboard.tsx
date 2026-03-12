@@ -1,26 +1,11 @@
+import { useComplaints } from "../context/ComplaintContext"
 import { useState } from "react"
 import AppShell from "../components/layout/AppShell"
 import Card from "../components/ui/Card"
 import StatusBadge from "../components/ui/StatusBadge"
 import { initialComplaints } from "../data/complaints"
-
 export default function CaretakerDashboard(){
-
-  const [complaints,setComplaints] = useState(initialComplaints)
-
-  function markSolved(id:number){
-
-    const updated = complaints.map((c:any)=>{
-      if(c.id === id){
-        return {...c,status:"Solved"}
-      }
-      return c
-    })
-
-    setComplaints(updated)
-
-  }
-
+const {complaints,markSolved} = useComplaints()
   return(
 
     <AppShell>
